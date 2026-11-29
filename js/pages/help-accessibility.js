@@ -1,0 +1,12 @@
+/* India Post – Help & Accessibility page */
+PAGE.id='help-accessibility';PAGE.title='Help & Accessibility';
+const faq=[['How do I send a parcel?','Open Send Parcel, choose domestic or international, then fill in the sender, receiver and parcel details.'],['How do I calculate postage?','After entering parcel details, open Calculate Postage to compare illustrative options. Final postage is confirmed at booking.'],['How do I track my parcel?','Open Track Parcel and enter your consignment number from the booking receipt.'],['What is a consignment number?','A unique reference given to your parcel at booking. It is usually 13 characters, such as 2 letters, 9 digits and 2 letters.'],['What should I do if tracking is not working?','Check the number for typing mistakes, wait a few hours after booking, and then contact your booking post office.'],['How can I get help?','Use the support section below, or visit your nearest post office.']];
+PAGE.body=()=>`<div class="wrap"><h1 tabindex="-1">We're Here to Help.</h1>
+<div class="card" role="region" aria-labelledby="ap"><h2 id="ap">Accessibility settings</h2>
+<h3>Text size</h3><div class="seg" role="group" aria-label="Text size"><button class="btn sec" data-a="sz-" ${S.size==0?'disabled':''}>A− Decrease</button><button class="btn sec" data-a="sz0" aria-pressed="${S.size==1}">Default</button><button class="btn sec" data-a="sz+" ${S.size==3?'disabled':''}>A+ Increase</button></div>
+<h3>Contrast</h3><div class="seg" role="group" aria-label="Contrast"><button class="btn sec" data-a="hc0" aria-pressed="${!S.hc}">Standard Mode</button><button class="btn sec" data-a="hc1" aria-pressed="${S.hc}">High Contrast Mode</button></div>
+<h3>Reading assistance</h3><div class="seg" role="group" aria-label="Reading assistance"><button class="btn sec" data-a="rd">Read Aloud</button><button class="btn sec" data-a="pause">Pause</button><button class="btn sec" data-a="stop">Stop</button></div><p class="hint" id="rmsg" role="status">${S.msg}</p></div>
+<section aria-labelledby="fq"><h2 id="fq">Frequently asked questions</h2>${faq.map(q=>`<details><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join('')}</section>
+<section aria-labelledby="su"><h2 id="su">Contact support</h2><div class="grid">${['Helpline number','Support email','Nearest post office'].map(x=>`<div class="ph"><strong>${x}</strong><br>[Official contact details to be added by India Post]</div>`).join('')}</div></section></div>`;
+
+start();

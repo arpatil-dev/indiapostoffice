@@ -1,0 +1,17 @@
+/* India Post – Track Parcel page */
+PAGE.id='track-parcel';PAGE.title='Track Parcel';
+const STAGES=[['Booked','Parcel accepted at the booking counter.','Origin post office'],['Dispatched','Parcel has left the origin office.','Origin sorting hub'],['In Transit','Parcel is travelling between hubs.','Regional transit hub'],['Out for Delivery','Parcel is with the delivery staff.','Destination post office'],['Delivered','Parcel handed to the receiver.','Receiver address']];
+const DATES=['10 Jan 2026, 10:15','10 Jan 2026, 18:40','11 Jan 2026, 07:05','12 Jan 2026, 09:30','12 Jan 2026, 14:20'];
+PAGE.body=()=>{const t=S.track,r=t.res;return`<div class="wrap"><h1 tabindex="-1">Track Your Parcel.</h1>
+<div class="card"><form id="tf" novalidate><label for="cn">Consignment number <span class="req" aria-hidden="true">*</span></label><input type="text" id="cn" value="${esc(t.q)}" maxlength="13" autocapitalize="characters" aria-describedby="cn-h cn-e" aria-invalid="${t.err?'true':'false'}"><div id="cn-h" class="hint">Example: EE123456789IN (2 letters, 9 digits, 2 letters). Demo only.</div><div id="cn-e" class="err ${t.err?'on':''}" role="alert">${t.err}</div>
+<details style="margin-top:14px"><summary>Alternative verification (no image puzzle)</summary><p>Enter the last 4 digits of the mobile number used when booking. This optional step is a demonstration.</p><div style="padding:0 18px 16px"><label for="m4">Last 4 digits of mobile</label><input type="text" id="m4" inputmode="numeric" maxlength="4" style="max-width:200px"></div></details>
+<div class="row"><button class="btn pri" type="submit" ${t.busy?'disabled':''}>${t.busy?'<span class="spin"></span> Searching…':'Search'}</button><button class="btn sec" type="button" data-a="tclear">Clear</button></div></form></div>
+${r?`<section aria-labelledby="tr"><div class="card"><div class="alert ok" role="status">Demo result for <strong>${esc(r.n)}</strong>. This is sample data, not live India Post tracking.</div><h2 id="tr">Status: ${STAGES[r.i][0]}</h2><div class="bar2" role="progressbar" aria-valuemin="0" aria-valuemax="5" aria-valuenow="${r.i+1}" aria-label="Delivery progress"><i style="width:${(r.i+1)*20}%"></i></div><p class="hint">Step ${r.i+1} of 5</p>
+<ol class="tl">${STAGES.map((s,i)=>`<li class="${i<r.i?'done':i==r.i?'now':''}"><span class="dot">${i<=r.i?ic('check',18):''}</span><div class="${i==r.i?'box':''}"><h3>${s[0]}${i==r.i?' (current status)':i<r.i?' (completed)':' (pending)'}</h3>${i<=r.i?`<div>${DATES[i]} <span class="badge">demo</span></div><div>${s[2]}</div><div>${s[1]}</div>`:'<div>Not yet reached</div>'}</div></li>`).join('')}</ol>
+<button class="btn sec" data-a="tclear">Search another parcel</button></div></section>`:''}</div>`};
+PAGE.actions.tclear=()=>{S.track={q:'',res:null,err:'',busy:false};render();$('#cn').focus()};
+PAGE.input=t=>{if(t.id==='cn')S.track.q=t.value.toUpperCase()};
+PAGE.submit.tf=()=>{const q=S.track.q.trim().toUpperCase();S.track.q=q;S.track.res=null;
+ if(!/^[A-Z]{2}\d{9}[A-Z]{2}$/.test(q)){S.track.err='Enter a 13-character consignment number: 2 letters, 9 digits, 2 letters (for example EE123456789IN).';render();$('#cn').focus();return}
+ S.track.err='';S.track.busy=true;render();setTimeout(()=>{S.track.busy=false;S.track.res={n:q,i:(q.split('').filter(c=>/\d/.test(c)).reduce((a,c)=>a+ +c,0))%5};render();say('Demo tracking result shown');$('#tr').setAttribute('tabindex','-1');$('#tr').focus()},700)};
+start();
